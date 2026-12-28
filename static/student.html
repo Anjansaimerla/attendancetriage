@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Student Portal — Attendance Risk &amp; Advisor Triage</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-role="student">
+  <header>
+    <div class="brand">
+      <h1><a href="/">Attendance Risk &amp; Advisor Triage</a></h1>
+      <span class="health-pill" id="healthPill">
+        <span class="dot" id="healthDot"></span>
+        <span id="healthText">Connecting…</span>
+      </span>
+    </div>
+    <nav class="role-nav" aria-label="Role workspaces">
+      <a class="nav-link active" href="/student">Student</a>
+      <a class="nav-link" href="/counsellor">Counsellor</a>
+      <a class="nav-link" href="/issuing-authority">Issuing Authority</a>
+      <a class="nav-link" href="/admin">Admin</a>
+    </nav>
+    <div class="controls">
+      <label class="inline-label" id="studentLabel">
+        Student
+        <select id="studentSelect" aria-label="Bound student ID"></select>
+      </label>
+      <button type="button" id="newSessionBtn">New Session</button>
+      <button type="button" id="themeToggleBtn" aria-label="Toggle color scheme">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel chat-panel" aria-label="Student assistant chat">
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <form class="composer" id="chatForm">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Ask about your attendance, classes needed for 75%, or medical leave…"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="primary" id="sendBtn">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/workspace.js"></script>
+</body>
+</html>

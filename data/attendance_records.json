@@ -1,0 +1,158 @@
+{
+  "as_of": "2026-12-20T18:00:00+05:30",
+  "students": [
+    {
+      "student_id": "STU001",
+      "alias": "Student A",
+      "department": "CSE",
+      "semester": 5,
+      "courses": [
+        {
+          "course_code": "CS501",
+          "course_name": "Operating Systems",
+          "attended": 34,
+          "held": 40,
+          "remaining_scheduled_classes": 10
+        },
+        {
+          "course_code": "CS502",
+          "course_name": "Database Systems",
+          "attended": 30,
+          "held": 36,
+          "remaining_scheduled_classes": 12
+        },
+        {
+          "course_code": "CS503L",
+          "course_name": "Systems Lab",
+          "attended": 18,
+          "held": 20,
+          "remaining_scheduled_classes": 4
+        }
+      ]
+    },
+    {
+      "student_id": "STU002",
+      "alias": "Student B",
+      "department": "CSE",
+      "semester": 5,
+      "courses": [
+        {
+          "course_code": "CS501",
+          "course_name": "Operating Systems",
+          "attended": 26,
+          "held": 40,
+          "remaining_scheduled_classes": 20
+        },
+        {
+          "course_code": "CS502",
+          "course_name": "Database Systems",
+          "attended": 28,
+          "held": 36,
+          "remaining_scheduled_classes": 12
+        },
+        {
+          "course_code": "CS503L",
+          "course_name": "Systems Lab",
+          "attended": 14,
+          "held": 20,
+          "remaining_scheduled_classes": 8
+        }
+      ]
+    },
+    {
+      "student_id": "STU003",
+      "alias": "Student C",
+      "department": "ECE",
+      "semester": 5,
+      "courses": [
+        {
+          "course_code": "EC501",
+          "course_name": "Digital Signal Processing",
+          "attended": 18,
+          "held": 40,
+          "remaining_scheduled_classes": 10
+        },
+        {
+          "course_code": "EC502",
+          "course_name": "VLSI Design",
+          "attended": 22,
+          "held": 36,
+          "remaining_scheduled_classes": 8
+        },
+        {
+          "course_code": "EC503L",
+          "course_name": "Embedded Lab",
+          "attended": 10,
+          "held": 20,
+          "remaining_scheduled_classes": 4
+        }
+      ]
+    },
+    {
+      "student_id": "STU004",
+      "alias": "Student D",
+      "department": "CSE",
+      "semester": 3,
+      "courses": [
+        {
+          "course_code": "CS301",
+          "course_name": "Data Structures",
+          "attended": 30,
+          "held": 40,
+          "remaining_scheduled_classes": 10
+        },
+        {
+          "course_code": "CS302",
+          "course_name": "Computer Organization",
+          "attended": 27,
+          "held": 36,
+          "remaining_scheduled_classes": 8
+        }
+      ]
+    },
+    {
+      "student_id": "STU005",
+      "alias": "Student E",
+      "department": "IT",
+      "semester": 7,
+      "courses": [
+        {
+          "course_code": "IT701",
+          "course_name": "Cloud Computing",
+          "attended": 40,
+          "held": 40,
+          "remaining_scheduled_classes": 0
+        },
+        {
+          "course_code": "IT702",
+          "course_name": "Information Security",
+          "attended": 26,
+          "held": 36,
+          "remaining_scheduled_classes": 0
+        }
+      ]
+    },
+    {
+      "student_id": "STU006",
+      "alias": "Student F",
+      "department": "ME",
+      "semester": 5,
+      "courses": [
+        {
+          "course_code": "ME501",
+          "course_name": "Heat Transfer",
+          "attended": 28,
+          "held": 40,
+          "remaining_scheduled_classes": 14
+        },
+        {
+          "course_code": "ME502",
+          "course_name": "Fluid Mechanics",
+          "attended": 25,
+          "held": 36,
+          "remaining_scheduled_classes": 12
+        }
+      ]
+    }
+  ]
+}

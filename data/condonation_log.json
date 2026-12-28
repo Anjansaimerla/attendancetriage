@@ -1,0 +1,12 @@
+[
+  {
+    "student_id": "STU006",
+    "eligibility_tier": "STANDARD_CONDONATION",
+    "special_dean_committee_exception": false,
+    "as_of": "2026-12-20T18:00:00+05:30",
+    "reviewer_role": "issuing_authority",
+    "decision": "APPROVED",
+    "remarks": "",
+    "logged_at": "2026-12-21T16:10:05.916755+00:00"
+  }
+]

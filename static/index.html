@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Attendance Risk &amp; Advisor Triage — Select Role</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1><a href="/">Attendance Risk &amp; Advisor Triage</a></h1>
+      <span class="health-pill" id="healthPill">
+        <span class="dot" id="healthDot"></span>
+        <span id="healthText">Connecting…</span>
+      </span>
+    </div>
+    <div class="controls">
+      <button type="button" id="themeToggleBtn" aria-label="Toggle color scheme">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="role-hero">
+      <h2>Choose Your Workspace</h2>
+      <p>Select a dedicated role portal below.</p>
+    </section>
+
+    <section class="role-grid" aria-label="Role workspaces">
+      <a class="role-card" href="/student">
+        <div>
+          <h3>Student Portal</h3>
+          <p>View your personal attendance, 75% recovery classes needed, and what-if simulations.</p>
+        </div>
+        <span class="cta">Open Student Portal →</span>
+      </a>
+
+      <a class="role-card" href="/counsellor">
+        <div>
+          <h3>Counsellor / Mentor</h3>
+          <p>Ingest CSV/Excel student rosters, inspect uploaded students, and triage student attendance.</p>
+        </div>
+        <span class="cta">Open Counsellor Workspace →</span>
+      </a>
+
+      <a class="role-card" href="/issuing-authority">
+        <div>
+          <h3>Issuing Authority</h3>
+          <p>Review drafted condonation packets and approve or reject leave escalations.</p>
+        </div>
+        <span class="cta">Open Review Desk →</span>
+      </a>
+
+      <a class="role-card" href="/admin">
+        <div>
+          <h3>Admin Console</h3>
+          <p>Manage roster ingestion, inspect post-approval condonation audit logs, and run queries.</p>
+        </div>
+        <span class="cta">Open Admin Console →</span>
+      </a>
+    </section>
+  </main>
+
+  <script src="/static/workspace.js"></script>
+</body>
+</html>

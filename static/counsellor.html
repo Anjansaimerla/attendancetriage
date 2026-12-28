@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Counsellor Workspace — Attendance Risk &amp; Advisor Triage</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-role="counsellor">
+  <header>
+    <div class="brand">
+      <h1><a href="/">Attendance Risk &amp; Advisor Triage</a></h1>
+      <span class="health-pill" id="healthPill">
+        <span class="dot" id="healthDot"></span>
+        <span id="healthText">Connecting…</span>
+      </span>
+    </div>
+    <nav class="role-nav" aria-label="Role workspaces">
+      <a class="nav-link" href="/student">Student</a>
+      <a class="nav-link active" href="/counsellor">Counsellor</a>
+      <a class="nav-link" href="/issuing-authority">Issuing Authority</a>
+      <a class="nav-link" href="/admin">Admin</a>
+    </nav>
+    <div class="controls">
+      <button type="button" id="newSessionBtn">New Session</button>
+      <button type="button" id="themeToggleBtn" aria-label="Toggle color scheme">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel chat-panel" aria-label="Counsellor workspace">
+      <div class="ingest-panel" id="ingestPanel" aria-label="Counsellor Ingest Center">
+        <div class="ingest-row">
+          <h2 class="ingest-title">Ingest Center (Labelled CSV / Excel Roster)</h2>
+        </div>
+        <form class="ingest-row" id="ingestForm">
+          <input type="text" id="ingestLabelInput" placeholder="Label (e.g. CSE-Sem5-Dec)" required>
+          <input type="file" id="rosterFileInput" accept=".csv,.xlsx" required>
+          <label class="inline-label">
+            <input type="checkbox" id="strictModeCheckbox">
+            Strict mode
+          </label>
+          <button type="submit" class="primary" id="uploadRosterBtn">Upload &amp; Save</button>
+        </form>
+        <div class="label-tiles-section">
+          <span class="label-tiles-heading">Saved Labels (click a tile to open)</span>
+          <div class="label-tiles-grid" id="labelTilesGrid"></div>
+        </div>
+        <div class="ingest-status" id="ingestStatus" aria-live="polite"></div>
+        <div class="opened-batch-panel" id="openedBatchPanel" style="display:none;">
+          <div class="opened-batch-header">
+            <h3 class="opened-batch-title" id="openedBatchTitle">Label</h3>
+            <div class="ingest-row">
+              <input type="text" id="renameLabelInput" placeholder="New label name…">
+              <button type="button" id="renameBatchBtn">Rename Label</button>
+              <button type="button" class="reject" id="deleteBatchBtn">Delete Label</button>
+            </div>
+          </div>
+          <div class="ingest-table-wrap" id="ingestTableWrap"></div>
+        </div>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <form class="composer" id="chatForm">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Look up any student (e.g., STU002), run simulations, or draft condonation…"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="primary" id="sendBtn">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/workspace.js"></script>
+</body>
+</html>
