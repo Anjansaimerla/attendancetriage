@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: attendancetriage
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    # Uncomment disk below on a paid Starter+ plan for persistent SQLite storage across redeploys:
+    # disk:
+    #   name: attendance-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: ATTENDANCE_DATA_PATH
+        value: data/attendance_records.json
+      - key: ATTENDANCE_DB_PATH
+        value: attendance.db
+      - key: CHECKPOINT_DB_PATH
+        value: checkpoints.sqlite
+      - key: CONDONATION_LOG_PATH
+        value: data/condonation_log.json
